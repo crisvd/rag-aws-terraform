@@ -1,0 +1,68 @@
+[
+ {
+  "check": "CKV2_AWS_57",
+  "resource": "aws_secretsmanager_secret.app",
+  "status": "open",
+  "reason": "The three application secrets hold hand-set values (database passwords of the ragh_app / ragh_ingest roles, API keys). Automatic rotation needs a rotation function and a procedure to change the role password in PostgreSQL; neither is built. A real gap, listed as risk R6."
+ },
+ {
+  "check": "CKV2_AWS_62",
+  "resource": "aws_s3_bucket.alb_logs",
+  "status": "not applicable",
+  "reason": "Nothing consumes events from a log bucket."
+ },
+ {
+  "check": "CKV_AWS_109",
+  "resource": "aws_iam_policy_document.kms",
+  "status": "accepted",
+  "reason": "The account-root statement of the key policy (kms:*) is the standard way to keep the key administrable; without it only the policy's named principals could ever manage the key. P11 allowlists exactly this statement and no other."
+ },
+ {
+  "check": "CKV_AWS_111",
+  "resource": "aws_iam_policy_document.kms",
+  "status": "accepted",
+  "reason": "Same statement as CKV_AWS_109."
+ },
+ {
+  "check": "CKV_AWS_356",
+  "resource": "aws_iam_policy_document.kms",
+  "status": "accepted",
+  "reason": "In a key policy Resource '*' means 'this key', not 'every resource'."
+ },
+ {
+  "check": "CKV_AWS_144",
+  "resource": "aws_s3_bucket.alb_logs",
+  "status": "not applicable",
+  "reason": "Cross-region replication of access logs of a dev stack; the logs expire after log_retention_days."
+ },
+ {
+  "check": "CKV_AWS_145",
+  "resource": "aws_s3_bucket.alb_logs",
+  "status": "accepted",
+  "reason": "ALB access logs can only be delivered to buckets with SSE-S3; SSE-KMS makes the delivery fail. The only encrypted-at-rest resource not under the project key."
+ },
+ {
+  "check": "CKV_AWS_18",
+  "resource": "aws_s3_bucket.alb_logs",
+  "status": "not applicable",
+  "reason": "Access logging on the bucket that stores access logs would log into itself or need a second bucket for the same question."
+ },
+ {
+  "check": "CKV_AWS_157",
+  "resource": "aws_db_instance.main",
+  "status": "open",
+  "reason": "db_multi_az defaults to false (dev, and it halves the database cost). A production use sets it true; docs/COST.md shows the difference."
+ },
+ {
+  "check": "CKV_AWS_338",
+  "resource": "aws_cloudwatch_log_group.app",
+  "status": "open",
+  "reason": "Retention defaults to 30 days (log_retention_days) to bound cost; a regulated deployment needs 365 or more."
+ },
+ {
+  "check": "CKV_AWS_338",
+  "resource": "aws_cloudwatch_log_group.flow",
+  "status": "open",
+  "reason": "Retention defaults to 30 days (log_retention_days) to bound cost; a regulated deployment needs 365 or more."
+ }
+]

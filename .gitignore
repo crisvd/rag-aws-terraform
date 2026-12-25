@@ -1,0 +1,15 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl.bak
+crash.log
+*.auto.tfvars
+!offline.tfvars
+prod.tfvars
+secrets.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+terraform/plan.json

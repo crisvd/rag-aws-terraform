@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install checkov
+        run: pip install checkov==3.4.17
+      - name: Terraform format and validate
+        run: |
+          terraform -chdir=terraform fmt -check -recursive
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform validate
+      - name: Offline plan matches the committed fixture
+        run: python scripts/refresh_fixture.py --check
+      - name: Policy rules, mutation tests and cost tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Policy report on the fresh plan
+        run: python policy/rules.py tests/fixtures/plan.json
+      - name: Checkov gate
+        run: python scripts/checkov_gate.py
+      - name: Cost table
+        run: python cost/estimate.py tests/fixtures/plan.json
