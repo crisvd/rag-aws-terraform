@@ -7,7 +7,8 @@ crash.log
 *.auto.tfvars
 !offline.tfvars
 prod.tfvars
-secrets.*
+secrets.tfvars
+secrets.json
 *.pem
 *.key
 __pycache__/
