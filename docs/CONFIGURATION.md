@@ -15,7 +15,7 @@ Variables of the root module (`terraform/variables.tf`). Required ones have no d
 | `cost_center` | `portfolio` | Required tag |
 | `name_prefix` | `rag` | Prefix of every name; it is also the first part of the secret names (`rag/app-dsn`...) that the container definitions reference |
 | `vpc_cidr` | `10.20.0.0/16` | Subnets are carved with `cidrsubnet(..., 8, n)` |
-| `api_command` | `["python","-m","ragh","serve"]` | Command of the API container. **The default does not work in a container** (it binds 127.0.0.1); set a command that listens on 0.0.0.0 |
+| `api_command` | `["python","-m","ragh","serve"]` | Command of the API container. With the image of `rag-hibrido-pgvector` (commit `74cf4aa`) the default binds `0.0.0.0` because the image sets `RAGH_HOST=0.0.0.0` (ECS `command` does not clear the image's `ENV`); with any other image set a command that listens on 0.0.0.0. Not re-validated against the image |
 | `api_cpu`, `api_memory` | `512`, `1024` | Fargate sizes (must be a valid Fargate pair). Cost scales linearly; the embedding model needs memory |
 | `api_desired_count` | `1` | 2 or more for availability (the load balancer already spans two AZs) |
 | `db_instance_class` | `db.t4g.micro` | The cost estimator has prices for `micro` and `small`; any other class raises an error until a price is added |

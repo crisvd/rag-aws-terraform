@@ -4,7 +4,7 @@ Likelihood (L) and impact (I) are my judgement, 1 to 5, for someone who *deploys
 
 | ID | Risk | L | I | Control in this repo | Status |
 |---|---|---|---|---|---|
-| R1 | **The RAG does not start**: no Dockerfile, `serve` binds 127.0.0.1, so the load balancer health check fails | 5 | 4 | `api_command` variable; unhealthy-targets alarm; stated first in the README | **Open** (fix lives in `rag-hibrido-pgvector`) |
+| R1 | **The RAG container does not start or cannot answer as deployed**: the image now exists and binds `0.0.0.0`, but it does not contain the embedding model, the tasks have no internet (`HF_HUB_OFFLINE=1`), the root file system is read-only and the task definition is ARM64 while the tested image was built on x86 | 4 | 4 | `api_command` variable; unhealthy-targets alarm; the exact changes needed are listed in DECISIONS 15; stated first in the README | **Open** (never run on AWS; stack not re-validated against the image) |
 | R2 | **Config valid in the plan, rejected or wrong in AWS** (never applied: pgvector version, key policy, endpoints) | 4 | 3 | Offline plan, policy rules, mutation tests | **Open**: only a real `apply` in a sandbox account answers it |
 | R3 | **Bill larger than expected** (a budget with the wrong scope, endpoints, ALB, logs) | 3 | 3 | Budget with actual and forecast alerts that reach an e-mail; estimate with alternatives; test that the default budget exceeds the estimate | Mitigated; the estimate uses assumed usage |
 | R4 | **Budget alerts never arrive** (unconfirmed subscription, wrong e-mail, a tag filter that sees 0) | 3 | 4 | No tag filter (decision 9); P17 requires a recipient on every notification | Partly: nothing checks the e-mail address works |

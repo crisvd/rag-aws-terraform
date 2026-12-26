@@ -1,6 +1,6 @@
 # Questions a cloud or security team would ask
 
-**Is it deployed? Does it work?** No. It was never applied to an AWS account. What exists is a configuration that validates, plans (69 resources), passes 19 policy rules on its plan and a second scanner with its remaining findings listed. The application does not run on it yet: the RAG has no Dockerfile and its server binds 127.0.0.1.
+**Is it deployed? Does it work?** No. It was never applied to an AWS account. What exists is a configuration that validates, plans (69 resources), passes 19 policy rules on its plan and a second scanner with its remaining findings listed. The application has not run on it: the RAG repository now has a Dockerfile and a configurable bind address, but its image lacks the embedding model these no-internet tasks need, and neither the stack nor the image has been run on AWS.
 
 **Why believe the policy checks?** Because each rule is tested by injecting the violation into the plan (62 mutations for 19 rules, none a no-op) and a rule that cannot read the attribute fails instead of passing. That shows the rules *can* fail; it does not show they cover everything.
 
@@ -20,6 +20,6 @@
 
 **Compliance (SOC 2, ISO 27001, Chilean data law)?** No claim. Encryption at rest and in transit, least-privilege IAM, logging and budgets are building blocks that help; none of this has been assessed against a framework. Personal data in logs and the retention of backups would need decisions for a real deployment.
 
-**Which parts need a human before production?** Everything in the README's "does NOT prove" list: the image and server binding, a real apply in a sandbox, secret rotation, a remote state backend, access for the clients (VPN/DNS), Multi-AZ and log retention, and a review by someone who operates AWS.
+**Which parts need a human before production?** Everything in the README's "does NOT prove" list: the image (embedding model, ARM64 build), a real apply in a sandbox, secret rotation, a remote state backend, access for the clients (VPN/DNS), Multi-AZ and log retention, and a review by someone who operates AWS.
 
 **How do changes stay safe?** The CI runs format, validate, an offline plan, the policy rules with their mutations, the checkov gate and the cost tests. A change that opens a port, adds a wildcard to IAM or removes encryption fails a rule; one that adds a checkov finding fails the gate.

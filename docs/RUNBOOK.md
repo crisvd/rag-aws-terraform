@@ -7,7 +7,7 @@
 1. A remote encrypted state backend with locking (not included here).
 2. A private path from your clients to the VPC (VPN or peering) and an ACM certificate for the name they will use.
 3. Fill `account_id`, `allowed_client_cidrs`, `certificate_arn`, `image_tag`, `notification_emails` (a `*.tfvars` file that is **not** committed). Never use `offline.tfvars`.
-4. Build the image: `linux/arm64`, with the embedding model baked in, listening on `0.0.0.0:8000`. **The RAG repository does not provide this yet** (README, "What this does NOT prove"); set `api_command` accordingly.
+4. Build the image from `rag-hibrido-pgvector` (its Dockerfile, commit `74cf4aa`) for `linux/arm64` (for example `docker buildx build --platform linux/arm64`). It listens on `0.0.0.0:8000` already, but it does **not** bake in the embedding model: add the model to the image or change the stack first (DECISIONS 15, README "What this does NOT prove").
 
 ## 1. Create
 
