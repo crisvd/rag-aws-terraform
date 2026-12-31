@@ -21,7 +21,7 @@ Variables of the root module (`terraform/variables.tf`). Required ones have no d
 | `db_instance_class` | `db.t4g.micro` | The cost estimator has prices for `micro` and `small`; any other class raises an error until a price is added |
 | `db_allocated_storage_gb` | `20` | gp3 |
 | `db_multi_az` | `false` | `true` for production: doubles instance and storage cost, removes CKV_AWS_157 |
-| `log_retention_days` | `30` | Log groups and ALB log bucket; rule P09 requires 1 to 400 |
+| `log_retention_days` | `30` | Log groups and ALB log bucket; rule P09 requires 1 to 400. Not applied to the groups RDS and Container Insights create themselves |
 | `monthly_budget_usd` | `150` | Must stay above the estimate of the defaults (a test checks it) |
 | `offline_plan` | `false` | `true` only for plan/validate with fake credentials. Never with `apply` |
 

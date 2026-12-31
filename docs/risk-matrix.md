@@ -16,6 +16,6 @@ Likelihood (L) and impact (I) are my judgement, 1 to 5, for someone who *deploys
 | R10 | **Terraform state lost or leaked** (local state) | 3 | 3 | No secret values in state | **Open**: configure a remote encrypted backend before real use |
 | R11 | **No path from clients to the internal load balancer** (VPN, peering, DNS) | 4 | 2 | `allowed_client_cidrs` documents the contract | Not built |
 | R12 | **Image supply chain**: an unscanned or mutable image runs | 2 | 4 | Immutable tags, scan on push | Scanning reports, it does not block |
-| R13 | **Logs hold personal data** (queries, flow logs) kept 30 days | 3 | 3 | Encrypted, bounded retention; the RAG masks PII on its side | Retention and access policy for a real deployment are not defined |
+| R13 | **Logs hold personal data** (queries, flow logs) kept 30 days | 3 | 3 | Encrypted, bounded retention on the log groups Terraform creates; the RAG masks PII on its side | The groups that RDS (exported PostgreSQL logs, enhanced monitoring) and Container Insights create themselves are outside Terraform: neither the 30 days nor rule P09 reaches them, so set their retention after the first apply. Retention and access policy for a real deployment are not defined |
 | R14 | **Rules give false confidence** | 3 | 3 | Mutation tests; rules fail on "cannot read"; README lists what is not covered | Documented |
 | R15 | **The fixture goes stale** (plan JSON committed, code changes) | 3 | 2 | CI runs `refresh_fixture.py --check` | Mitigated |
